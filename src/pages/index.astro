@@ -1,8 +1,9 @@
 ---
-import { LastFM } from "../components/lastfm";
 import ThemeSwitcher from "../components/ThemeSwitcher.astro";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
 import Layout from "../layouts/Layout.astro";
+
+import { Teal } from "../components/teal.tsx";
 
 import HomeLink from "../components/HomeLink.astro";
 
@@ -28,7 +29,10 @@ const posts = collection
       <div class="typeset">
         <p>is <i>thinking through things</i>.</p>
         <p>
-           I spend my time building cool software, multimedia web experiences, and messing around with agents. I'm also a big fan of open social, which is part of why I like making things for the web: the best ideas can spread when people can share them and build on each other's work."
+          I spend my time building cool software, multimedia experiences, and
+          messing around with agents. I'm also a big fan of open social, which
+          is part of why I like making open source-y things: the best ideas can
+          spread when people can share them and build on each other's work."
         </p>
         <p>
           Previously, I've helped out at the <a
@@ -65,6 +69,11 @@ const posts = collection
           description="A self-hosted music streaming service. Focusing on UX that rivals the best, with a focus on speed and efficient audio delivery."
         />
         <HomeLink
+          href="https://mew.computer"
+          text="Mew"
+          description="A customizable agentic coding harness. Built for security, speed, and control, with one daemon syncing live sessions across terminal, web, desktop, and iOS, plain-file history, and extensible plugins."
+        />
+        <HomeLink
           href="https://spwn.run"
           text="spwn.run"
           description="Turn some linux servers into your own developer cloud, with persistent Firecracker microVMs, pooled resources, SSH access, and automatic web routing."
@@ -91,7 +100,7 @@ const posts = collection
     </div>
     <div class="col-span-8 min-w-full rounded-lg">
       <div class="max-w-full">
-        <LastFM client:load client:only />
+        <Teal client:load client:only />
       </div>
     </div>
   </div>
