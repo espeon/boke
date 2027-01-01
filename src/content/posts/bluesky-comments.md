@@ -2,7 +2,13 @@
 title: "Building Bluesky Comments for My Blog"
 description: "I hate disqus too much."
 date: "Aug 6 2025"
+bsky:
+  did: "natalie.sh"
+  postCid: "3lvpmtclfz22r"
 ---
+
+## Foreword
+This was my first attempt for making a LinkedIn style "hype" article. While I feel like it went well, I probably won't do any more of these as they're really unfulfilling to me.
 
 ## The Comment System Problem
 

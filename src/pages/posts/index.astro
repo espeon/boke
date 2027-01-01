@@ -11,28 +11,43 @@ const posts = collection
 ---
 
 <Layout title={SITE_TITLE} description={SITE_DESCRIPTION}>
-  <main class="mx-auto flex w-full max-w-[40rem] flex-1 flex-col">
-    <ul class="flex flex-col">
-      {
-        posts.map((post) => (
-          <li>
-            <a
-              href={`/posts/${post.slug}`}
-              class="group hover:bg-muted -mx-4 flex flex-col gap-1 rounded-lg px-4 py-3 transition-colors"
-            >
-              <div class="flex flex-row items-baseline justify-between gap-4">
-                <div class="text-accent-foreground font-serif text-lg group-hover:underline">
-                  {post.data.title}
-                </div>
-                <span class="text-muted-foreground text-sm text-nowrap">
-                  {formatDate(post.data.date)}
-                </span>
-              </div>
-              <div class="text-muted-foreground">{post.data.description}</div>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </main>
+  <header
+    class="mx-auto mt-4 grid max-w-screen-lg grid-cols-1 gap-6 md:grid-cols-12"
+  >
+    <div class="typeset col-span-2 flex min-w-full flex-col">
+      <div
+        class="mt-3 flex w-full flex-row items-end justify-end gap-2 md:ml-auto"
+      >
+        <div class="font-serif text-lg">Posts</div>
+      </div>
+    </div>
+    <div class="col-span-8 min-w-full rounded-lg">
+      <div class="flex justify-baseline">
+        <ul class="flex min-w-full flex-col">
+          {
+            posts.map((post) => (
+              <li>
+                <a
+                  href={`/posts/${post.slug}`}
+                  class="group hover:bg-muted -mx-4 flex flex-col gap-1 rounded-lg px-4 py-3 transition-colors"
+                >
+                  <div class="flex flex-row items-baseline justify-between gap-4">
+                    <div class="text-accent-foreground font-serif text-lg group-hover:underline">
+                      {post.data.title}
+                    </div>
+                    <span class="text-muted-foreground text-sm text-nowrap">
+                      {formatDate(post.data.date)}
+                    </span>
+                  </div>
+                  <div class="text-muted-foreground">
+                    {post.data.description}
+                  </div>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </header>
 </Layout>

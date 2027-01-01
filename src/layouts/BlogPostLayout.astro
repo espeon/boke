@@ -1,5 +1,6 @@
 ---
 import { type CollectionEntry } from "astro:content";
+import BlueskyComments from "../components/BlueskyComments";
 import TableOfContents from "../components/TableOfContents.tsx";
 import { formatDate } from "../lib/utils";
 import Layout from "./Layout.astro";
@@ -27,7 +28,7 @@ const readingMinutes = readingTime % 60;
   description={post.data.description}
   className="blog-post-layout"
 >
-  <div class="blog-post-container mb-32">
+  <div class="blog-post-container mt-12 mb-32">
     <!-- Main content area -->
     <main>
       <header class="blog-post-header">
@@ -114,9 +115,16 @@ const readingMinutes = readingTime % 60;
           <Content />
         </article>
       </header>
+      {post.data.bsky && (
+        <BlueskyComments
+          did={post.data.bsky.did}
+          postCid={post.data.bsky.postCid}
+          client:load
+        />
+      )}
 
       <!-- Table of Contents Sidebar -->
-      <TableOfContents client:load />
+      <TableOfContents hasComments={!!post.data.bsky} client:load />
     </main>
   </div>
 
