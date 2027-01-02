@@ -12,7 +12,7 @@ function renderArtists(artists: any[]) {
             key={index}
             href={`https://musicbrainz.org/artist/${artist.artistMbId.replace("mbid:", "")}`}
             target="_blank" rel="noopener noreferrer"
-            className="text-blue-200 hover:underline"
+            className="dark:text-blue-200 text-blue-800 hover:underline"
           >
             {artist.artistName}
             {index < artists.length - 1 ? ", " : ""}
@@ -65,13 +65,13 @@ export function Teal() {
             src={imgSrc}
             alt=""
             aria-hidden="true"
-            className={`pointer-events-none ${data?.item.originUri?.includes("youtube") ? "scale-[1.35]" : ""} absolute inset-0 h-full w-full scale-125 rounded-xl object-cover blur-2xl saturate-150 opacity-80 mix-blend-screen`}
+            className={`pointer-events-none ${data?.item.originUri?.includes("youtube") ? "scale-[1.35]" : ""} absolute inset-0 h-full w-full scale-125 rounded-xl object-cover blur-2xl saturate-150 opacity-10 dark:opacity-80 mix-blend-screen`}
           />
           <img
             src={imgSrc}
             alt=""
             aria-hidden="true"
-            className={`pointer-events-none ${data?.item.originUri?.includes("youtube") ? "scale-[1.35]" : ""} absolute inset-0 h-full w-full scale-125 rounded-xl object-cover blur-xl saturate-100 opacity-80 mix-blend-multiply`}
+            className={`pointer-events-none ${data?.item.originUri?.includes("youtube") ? "scale-[1.35]" : ""} absolute inset-0 h-full w-full scale-125 rounded-xl object-cover blur-xl saturate-100 opacity-10 dark:opacity-80 mix-blend-multiply`}
           />
 
           {/* actual cover */}
@@ -84,7 +84,7 @@ export function Teal() {
           </div>
         </div>
         <div>
-          <a href={data?.item.originUri} target="_blank" rel="noopener noreferrer" className="text-white hover:underline">{data?.item.trackName}</a>
+          <a href={data?.item.originUri} target="_blank" rel="noopener noreferrer" className="dark:text-white hover:underline">{data?.item.trackName}</a>
           <p className="text-muted-foreground">
             {renderArtists(artists)} {data?.item.releaseName && "-"}{" "}
             {data?.item.releaseName}
