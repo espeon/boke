@@ -7,6 +7,9 @@ bsky:
   postCid: "3lvpmtclfz22r"
 ---
 
+## Foreword
+This was my first attempt for making a LinkedIn style "hype" article. While I feel like it went well, I probably won't do any more of these as they're really unfulfilling to me.
+
 ## The Comment System Problem
 
 I've been running my blog without decent comments for years. Not by choice, really - I just couldn't find a solution that didn't suck.

@@ -1,0 +1,28 @@
+---
+import ThemeSwitcher from "./ThemeSwitcher.astro";
+---
+
+<header class="mx-auto grid max-w-screen-lg grid-cols-1 gap-6 md:grid-cols-12">
+  <div class="typeset col-span-2 flex min-w-full flex-col">
+    <div
+      class="mt-11 flex w-full flex-row items-end justify-between gap-2 md:ml-auto"
+    >
+      <ThemeSwitcher />
+      <a href="/"><div class="font-serif">Natalie B.</div></a>
+    </div>
+  </div>
+  <div class="col-span-8 min-w-full rounded-lg md:mt-11.75">
+    <div class="flex justify-baseline">
+      <div class="typeset">
+        <p>is <i>thinking through things</i>.</p>
+      </div>
+      <div class="flex-1"></div>
+      <a
+        href="/posts"
+        class="text-muted-foreground hover:text-foreground typeset"
+      >
+        Blog
+      </a>
+    </div>
+  </div>
+</header>
